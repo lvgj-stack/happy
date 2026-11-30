@@ -2,7 +2,9 @@ package com.slopus.happy.attachments
 
 import com.slopus.happy.net.HappyJson
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
@@ -171,7 +173,9 @@ class AttachmentApi(
             val message = errorMessageFromUnknown(e)
             throw createAttachmentDiagnosticError(format("Attachment download network error", message), blobInput(message = message))
         }
-        return response.use {
+        // The call only waited for the headers; the body comes off the socket as it is read,
+        // which on the main thread (a chat row asks from there) is NetworkOnMainThreadException.
+        return withContext(Dispatchers.IO) { response.use {
             if (!it.isSuccessful) {
                 throw createAttachmentDiagnosticError(
                     "Attachment download failed: ${it.code} ${it.message}",
@@ -184,7 +188,7 @@ class AttachmentApi(
                 val message = errorMessageFromUnknown(e)
                 throw createAttachmentDiagnosticError(format("Attachment download body read error", message), blobInput(message = message))
             }
-        }
+        } }
     }
 
     /** [body] a piece at a time, telling [progress] how far, for the picture's download ring. */
@@ -218,7 +222,8 @@ class AttachmentApi(
             val message = errorMessageFromUnknown(e)
             throw createAttachmentDiagnosticError(format(networkPrefix, message), networkInput(message))
         }
-        return response.use {
+        // Read off the caller's thread, as [download]'s body is.
+        return withContext(Dispatchers.IO) { response.use {
             val text = try {
                 it.body.string()
             } catch (e: IOException) {
@@ -227,7 +232,7 @@ class AttachmentApi(
             }
             if (!it.isSuccessful) onError(it, text)
             text
-        }
+        } }
     }
 
     private fun <T> parse(text: String, serializer: kotlinx.serialization.KSerializer<T>, error: (String) -> AttachmentDiagnosticError): T =

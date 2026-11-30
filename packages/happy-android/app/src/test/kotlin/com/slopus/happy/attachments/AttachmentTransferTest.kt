@@ -107,6 +107,18 @@ class AttachmentTransferTest {
         assertEquals("Bearer ${server.token}", server.requests.last().headers["Authorization"])
     }
 
+    // The chat row asks from the main thread; reading the body there is NetworkOnMainThreadException on a phone.
+    @Test
+    fun theBodyIsReadOffTheCallersThread() = runBlocking {
+        val upload = api.requestUpload(server.token, "s1", "photo.jpg", 3)
+        api.uploadBlob(upload, byteArrayOf(9, 8, 7), server.token)
+        val caller = Thread.currentThread()
+        val readers = CopyOnWriteArrayList<Thread>()
+        assertArrayEquals(byteArrayOf(9, 8, 7), api.download(server.token, "s1", upload.ref) { _, _ -> readers += Thread.currentThread() })
+        assertTrue("read on some thread", readers.isNotEmpty())
+        assertTrue("never on the caller's", readers.none { it == caller })
+    }
+
     @Test
     fun loopbackUrlsAreRewrittenToTheServerTheAppReaches() = runBlocking {
         // A dev server that names itself localhost in the URLs it hands out.
