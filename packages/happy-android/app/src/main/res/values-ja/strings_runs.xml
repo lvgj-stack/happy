@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="other">%1$d 件のファイルを読み取りました</item></plurals>
+    <plurals name="run_reading_files"><item quantity="other">%1$d 件のファイルを読み取り中</item></plurals>
+    <plurals name="run_searched"><item quantity="other">%1$d 回検索しました</item></plurals>
+    <plurals name="run_searching"><item quantity="other">%1$d 回検索中</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="other">%1$d 件のコマンドを実行しました</item></plurals>
+    <plurals name="run_running_commands"><item quantity="other">%1$d 件のコマンドを実行中</item></plurals>
+    <plurals name="run_edited_files"><item quantity="other">%1$d 件のファイルを編集しました</item></plurals>
+    <plurals name="run_editing_files"><item quantity="other">%1$d 件のファイルを編集中</item></plurals>
+    <plurals name="run_searched_web"><item quantity="other">ウェブを %1$d 回検索しました</item></plurals>
+    <plurals name="run_searching_web"><item quantity="other">ウェブを %1$d 回検索中</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="other">%1$d 件のエージェントを実行しました</item></plurals>
+    <plurals name="run_running_agents"><item quantity="other">%1$d 件のエージェントを実行中</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="other">MCP ツールを %1$d 回呼び出しました</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="other">MCP ツールを %1$d 回呼び出し中</item></plurals>
+    <plurals name="run_used_tools"><item quantity="other">ツールを %1$d 回使用しました</item></plurals>
+    <plurals name="run_using_tools"><item quantity="other">ツールを %1$d 回使用中</item></plurals>
+    <plurals name="run_failed"><item quantity="other">%1$d 件失敗</item></plurals>
+    <string name="run_updated_plan">計画を更新しました</string>
+    <string name="run_updating_plan">計画を更新中</string>
+    <string name="run_clause_separator">、</string>
+    <string name="run_thought_for">思考時間 %1$s</string>
+    <string name="run_thought">思考しました</string>
+    <string name="run_interrupted_after">%1$s 作業後に中断</string>
+    <string name="run_failed_after">%1$s 作業後に失敗</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="one">Ha llegit %1$d fitxer</item><item quantity="many">Ha llegit %1$d fitxers</item><item quantity="other">Ha llegit %1$d fitxers</item></plurals>
+    <plurals name="run_reading_files"><item quantity="one">Llegint %1$d fitxer</item><item quantity="many">Llegint %1$d fitxers</item><item quantity="other">Llegint %1$d fitxers</item></plurals>
+    <plurals name="run_searched"><item quantity="one">Ha cercat %1$d vegada</item><item quantity="many">Ha cercat %1$d vegades</item><item quantity="other">Ha cercat %1$d vegades</item></plurals>
+    <plurals name="run_searching"><item quantity="one">Fent %1$d cerca</item><item quantity="many">Fent %1$d cerques</item><item quantity="other">Fent %1$d cerques</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="one">Ha executat %1$d ordre</item><item quantity="many">Ha executat %1$d ordres</item><item quantity="other">Ha executat %1$d ordres</item></plurals>
+    <plurals name="run_running_commands"><item quantity="one">Executant %1$d ordre</item><item quantity="many">Executant %1$d ordres</item><item quantity="other">Executant %1$d ordres</item></plurals>
+    <plurals name="run_edited_files"><item quantity="one">Ha editat %1$d fitxer</item><item quantity="many">Ha editat %1$d fitxers</item><item quantity="other">Ha editat %1$d fitxers</item></plurals>
+    <plurals name="run_editing_files"><item quantity="one">Editant %1$d fitxer</item><item quantity="many">Editant %1$d fitxers</item><item quantity="other">Editant %1$d fitxers</item></plurals>
+    <plurals name="run_searched_web"><item quantity="one">Ha cercat al web %1$d vegada</item><item quantity="many">Ha cercat al web %1$d vegades</item><item quantity="other">Ha cercat al web %1$d vegades</item></plurals>
+    <plurals name="run_searching_web"><item quantity="one">Fent %1$d cerca al web</item><item quantity="many">Fent %1$d cerques al web</item><item quantity="other">Fent %1$d cerques al web</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="one">Ha executat %1$d agent</item><item quantity="many">Ha executat %1$d agents</item><item quantity="other">Ha executat %1$d agents</item></plurals>
+    <plurals name="run_running_agents"><item quantity="one">Executant %1$d agent</item><item quantity="many">Executant %1$d agents</item><item quantity="other">Executant %1$d agents</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="one">Ha fet servir %1$d eina MCP</item><item quantity="many">Ha fet servir %1$d eines MCP</item><item quantity="other">Ha fet servir %1$d eines MCP</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="one">Fent servir %1$d eina MCP</item><item quantity="many">Fent servir %1$d eines MCP</item><item quantity="other">Fent servir %1$d eines MCP</item></plurals>
+    <plurals name="run_used_tools"><item quantity="one">Ha fet servir %1$d eina</item><item quantity="many">Ha fet servir %1$d eines</item><item quantity="other">Ha fet servir %1$d eines</item></plurals>
+    <plurals name="run_using_tools"><item quantity="one">Fent servir %1$d eina</item><item quantity="many">Fent servir %1$d eines</item><item quantity="other">Fent servir %1$d eines</item></plurals>
+    <plurals name="run_failed"><item quantity="one">%1$d amb error</item><item quantity="many">%1$d amb errors</item><item quantity="other">%1$d amb errors</item></plurals>
+    <string name="run_updated_plan">Ha actualitzat el pla</string>
+    <string name="run_updating_plan">Actualitzant el pla</string>
+    <string name="run_clause_separator">", "</string>
+    <string name="run_thought_for">Ha pensat durant %1$s</string>
+    <string name="run_thought">Ha pensat</string>
+    <string name="run_interrupted_after">Interromput després de %1$s</string>
+    <string name="run_failed_after">Ha fallat després de %1$s</string>
+</resources>

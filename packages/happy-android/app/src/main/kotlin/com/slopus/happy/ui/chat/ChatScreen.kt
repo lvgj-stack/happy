@@ -395,6 +395,7 @@ fun ChatScreen(
                                             foreground = foreground,
                                             working = state.sessionState == SessionState.Thinking,
                                             flight = flight,
+                                            turnOutcomes = state.snapshot.turnOutcomes,
                                         )
                                     }
                                 }

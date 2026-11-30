@@ -50,6 +50,8 @@ import com.slopus.happy.chat.AgentState
 import com.slopus.happy.chat.ChatMessage
 import com.slopus.happy.chat.PermissionStatus
 import com.slopus.happy.chat.ToolState
+import com.slopus.happy.chat.formatToolTook
+import com.slopus.happy.chat.toolTook
 import com.slopus.happy.chat.markdown.parseMarkdown
 import com.slopus.happy.chat.obj
 import com.slopus.happy.chat.prettyJson
@@ -79,6 +81,7 @@ object ToolTags {
     const val DESCRIPTION = "tool.description"
     const val LABEL = "tool.label"
     const val ELAPSED = "tool.elapsed"
+    const val TOOK = "tool.took"
     const val STATUS = "tool.status"
     const val CONTENT = "tool.content"
     const val SECTION = "tool.section"
@@ -235,12 +238,13 @@ fun ToolIconView(icon: ToolIcon, size: Dp, color: Color, modifier: Modifier = Mo
  * hidden tool draws nothing. A compact tool is its activity row (transparent,
  * 2 above and below): at least 28 high, padding 8/3, radius 4, a 20 icon box
  * (18 glyph), 10 apart the activity label (15/20 textSecondary, one line),
- * the elapsed seconds while running, then the status icon. Any other tool
+ * the elapsed seconds while running (once finished, how long it took), then the status icon. Any other tool
  * is a card (surfaceHigh, radius 8, 8 above and below): a header (padding
  * 12 on surfaceHighest, 8 apart: a 24 icon box, the title in 14 weight 500
  * with the status after it in 15 at 0.3, the subtitle below in 13
  * textSecondary 2 down, both one line; the elapsed seconds (mono 13
- * textSecondary, 8 in) while running; the status icon), then its content
+ * textSecondary, 8 in) while running, or once finished how long it took
+ * when a second or more ([toolTook], Orca's tool line); the status icon), then its content
  * (12 in, 8 down): the tool's own view and the error box, or the error box,
  * or INPUT and OUTPUT sections for a tool with no view. Status icons: a 0.8
  * spinner while running (unless the tool has no status), a 20
@@ -293,8 +297,9 @@ fun ToolView(message: ChatMessage.ToolCallMessage, callbacks: MessageCallbacks, 
             ),
     ) {
         if (presentation.renderCardHeader) {
-            if (presentation.compact) CompactHeader(presentation, tool.createdAt, tool.state) { callbacks.onToolPress(message) }
-            else CardHeader(presentation, tool.createdAt, tool.state) { callbacks.onToolPress(message) }
+            val took = toolTook(tool)
+            if (presentation.compact) CompactHeader(presentation, tool.createdAt, tool.state, took) { callbacks.onToolPress(message) }
+            else CardHeader(presentation, tool.createdAt, tool.state, took) { callbacks.onToolPress(message) }
         }
         if (!presentation.compact) {
             ToolContent(message, presentation, env, callbacks, footer)
@@ -310,7 +315,7 @@ internal fun pressedAlpha(interaction: MutableInteractionSource, pressedOpacity:
 }
 
 @Composable
-private fun CompactHeader(p: ToolPresentation, createdAt: Long, state: ToolState, onPress: () -> Unit) {
+private fun CompactHeader(p: ToolPresentation, createdAt: Long, state: ToolState, took: Long?, onPress: () -> Unit) {
     val colors = HappyTheme.colors
     val interaction = remember { MutableInteractionSource() }
     Row(
@@ -335,12 +340,13 @@ private fun CompactHeader(p: ToolPresentation, createdAt: Long, state: ToolState
             modifier = Modifier.weight(1f).testTag(ToolTags.LABEL),
         )
         if (state == ToolState.Running) ElapsedView(createdAt, Modifier.padding(start = ToolSpec.elapsedMarginStart))
+        else if (took != null) TookView(took, Modifier.padding(start = ToolSpec.elapsedMarginStart))
         StatusIcon(p.statusIcon)
     }
 }
 
 @Composable
-private fun CardHeader(p: ToolPresentation, createdAt: Long, state: ToolState, onPress: () -> Unit) {
+private fun CardHeader(p: ToolPresentation, createdAt: Long, state: ToolState, took: Long?, onPress: () -> Unit) {
     val colors = HappyTheme.colors
     val interaction = remember { MutableInteractionSource() }
     Row(
@@ -382,6 +388,7 @@ private fun CardHeader(p: ToolPresentation, createdAt: Long, state: ToolState, o
         }
         p.newFileLines?.let { NewFileBadge(it) }
         if (state == ToolState.Running) ElapsedView(createdAt, Modifier.padding(start = ToolSpec.elapsedMarginStart))
+        else if (took != null) TookView(took, Modifier.padding(start = ToolSpec.elapsedMarginStart))
         StatusIcon(p.statusIcon)
     }
 }
@@ -418,6 +425,18 @@ private fun ElapsedView(from: Long, modifier: Modifier = Modifier) {
         color = HappyTheme.colors.textSecondary,
         maxLines = 1,
         modifier = modifier.testTag(ToolTags.ELAPSED),
+    )
+}
+
+/** A finished call's time, where the running clock was (Orca's tool line): mono 13 textSecondary. */
+@Composable
+private fun TookView(ms: Long, modifier: Modifier = Modifier) {
+    Text(
+        formatToolTook(ms),
+        style = ToolSpec.elapsed,
+        color = HappyTheme.colors.textSecondary,
+        maxLines = 1,
+        modifier = modifier.testTag(ToolTags.TOOK),
     )
 }
 

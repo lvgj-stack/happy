@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="other">已读取 %1$d 个文件</item></plurals>
+    <plurals name="run_reading_files"><item quantity="other">正在读取 %1$d 个文件</item></plurals>
+    <plurals name="run_searched"><item quantity="other">已搜索 %1$d 次</item></plurals>
+    <plurals name="run_searching"><item quantity="other">正在搜索 %1$d 次</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="other">已运行 %1$d 条命令</item></plurals>
+    <plurals name="run_running_commands"><item quantity="other">正在运行 %1$d 条命令</item></plurals>
+    <plurals name="run_edited_files"><item quantity="other">已编辑 %1$d 个文件</item></plurals>
+    <plurals name="run_editing_files"><item quantity="other">正在编辑 %1$d 个文件</item></plurals>
+    <plurals name="run_searched_web"><item quantity="other">已搜索网页 %1$d 次</item></plurals>
+    <plurals name="run_searching_web"><item quantity="other">正在搜索网页 %1$d 次</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="other">已运行 %1$d 个子 agent</item></plurals>
+    <plurals name="run_running_agents"><item quantity="other">正在运行 %1$d 个子 agent</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="other">已调用 %1$d 次 MCP 工具</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="other">正在调用 %1$d 次 MCP 工具</item></plurals>
+    <plurals name="run_used_tools"><item quantity="other">已调用 %1$d 次工具</item></plurals>
+    <plurals name="run_using_tools"><item quantity="other">正在调用 %1$d 次工具</item></plurals>
+    <plurals name="run_failed"><item quantity="other">%1$d 个失败</item></plurals>
+    <string name="run_updated_plan">已更新计划</string>
+    <string name="run_updating_plan">正在更新计划</string>
+    <string name="run_clause_separator">，</string>
+    <string name="run_thought_for">思考了 %1$s</string>
+    <string name="run_thought">已思考</string>
+    <string name="run_interrupted_after">工作 %1$s 后中断</string>
+    <string name="run_failed_after">工作 %1$s 后失败</string>
+</resources>

@@ -166,6 +166,7 @@ fun MessageView(row: ChatRow, bubble: BubblePalette, callbacks: MessageCallbacks
         when (row) {
             is ChatRow.User -> UserMessage(row, bubble, callbacks, content)
             is ChatRow.AgentText -> AgentMessage(row, callbacks, content, reveal)
+            is ChatRow.Thinking -> ThoughtLine(row, LocalThoughtDurations.current[row.key], content)
             is ChatRow.Event -> EventMessage(row.message.event, content)
             is ChatRow.Tool -> if (row.message.tool.name == "file") FileMessageView(row.message.tool.input, content) else ToolView(row.message, callbacks, content)
         }

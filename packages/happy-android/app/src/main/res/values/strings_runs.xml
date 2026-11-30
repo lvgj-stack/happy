@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The chat's work runs and thoughts, after Orca's native chat (chat/WorkRuns.kt):
+  a run of calls as one sentence, a thought as one line, and how a stopped
+  turn ended. Translated in values-*/ (AndroidStringsTranslatedTest).
+-->
+<resources>
+    <plurals name="run_read_files"><item quantity="one">Read %1$d file</item><item quantity="other">Read %1$d files</item></plurals>
+    <plurals name="run_reading_files"><item quantity="one">Reading %1$d file</item><item quantity="other">Reading %1$d files</item></plurals>
+    <plurals name="run_searched"><item quantity="one">Searched %1$d time</item><item quantity="other">Searched %1$d times</item></plurals>
+    <plurals name="run_searching"><item quantity="one">Running %1$d search</item><item quantity="other">Running %1$d searches</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="one">Ran %1$d command</item><item quantity="other">Ran %1$d commands</item></plurals>
+    <plurals name="run_running_commands"><item quantity="one">Running %1$d command</item><item quantity="other">Running %1$d commands</item></plurals>
+    <plurals name="run_edited_files"><item quantity="one">Edited %1$d file</item><item quantity="other">Edited %1$d files</item></plurals>
+    <plurals name="run_editing_files"><item quantity="one">Editing %1$d file</item><item quantity="other">Editing %1$d files</item></plurals>
+    <plurals name="run_searched_web"><item quantity="one">Searched the web %1$d time</item><item quantity="other">Searched the web %1$d times</item></plurals>
+    <plurals name="run_searching_web"><item quantity="one">Running %1$d web search</item><item quantity="other">Running %1$d web searches</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="one">Ran %1$d agent</item><item quantity="other">Ran %1$d agents</item></plurals>
+    <plurals name="run_running_agents"><item quantity="one">Running %1$d agent</item><item quantity="other">Running %1$d agents</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="one">Called %1$d MCP tool</item><item quantity="other">Called %1$d MCP tools</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="one">Calling %1$d MCP tool</item><item quantity="other">Calling %1$d MCP tools</item></plurals>
+    <plurals name="run_used_tools"><item quantity="one">Used %1$d tool</item><item quantity="other">Used %1$d tools</item></plurals>
+    <plurals name="run_using_tools"><item quantity="one">Using %1$d tool</item><item quantity="other">Using %1$d tools</item></plurals>
+    <plurals name="run_failed"><item quantity="one">%1$d failed</item><item quantity="other">%1$d failed</item></plurals>
+    <string name="run_updated_plan">Updated the plan</string>
+    <string name="run_updating_plan">Updating the plan</string>
+    <string name="run_clause_separator">", "</string>
+    <string name="run_thought_for">Thought for %1$s</string>
+    <string name="run_thought">Thought</string>
+    <string name="run_interrupted_after">Interrupted after %1$s</string>
+    <string name="run_failed_after">Failed after %1$s</string>
+</resources>

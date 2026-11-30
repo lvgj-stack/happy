@@ -57,7 +57,10 @@ import com.slopus.happy.chat.ChatRow
 import com.slopus.happy.chat.UserDisplay
 import com.slopus.happy.chat.WorkGroupExpansion
 import com.slopus.happy.chat.chatListItems
+import com.slopus.happy.chat.TurnOutcome
 import com.slopus.happy.chat.groupChatRowsForDisplay
+import com.slopus.happy.chat.thoughtDurations
+import com.slopus.happy.chat.withWorkRuns
 import com.slopus.happy.ui.components.Icon
 import com.slopus.happy.ui.components.Ionicon
 import com.slopus.happy.ui.components.Octicon
@@ -71,6 +74,7 @@ import com.slopus.happy.ui.conversation.LocalSendFlight
 import com.slopus.happy.ui.conversation.SendFlight
 import com.slopus.happy.ui.conversation.flying
 import com.slopus.happy.ui.layout.LocalWindowLayout
+import com.slopus.happy.ui.layout.contentMaxWidth
 import com.slopus.happy.ui.theme.HappyTheme
 import com.slopus.happy.ui.theme.happyTextStyle
 import kotlinx.coroutines.CancellationException
@@ -231,6 +235,8 @@ fun ChatList(
     working: Boolean = false,
     /** A message sent at the newest end flies from the composer to its row. */
     flight: SendFlight? = null,
+    /** Turns that were stopped or failed, by turn id ([com.slopus.happy.chat.ChatSnapshot.turnOutcomes]). */
+    turnOutcomes: Map<String, TurnOutcome> = emptyMap(),
 ) {
     val colors = HappyTheme.colors
     val scope = rememberCoroutineScope()
@@ -275,14 +281,22 @@ fun ChatList(
         }
         DisposableEffect(Unit) { onDispose { report(true) } }
     }
-    val displayItems = remember(rows, groupToolCalls, currentTurnComplete) { groupChatRowsForDisplay(rows, groupToolCalls, currentTurnComplete) }
+    val displayItems = remember(rows, groupToolCalls, currentTurnComplete, turnOutcomes) {
+        groupChatRowsForDisplay(rows, groupToolCalls, currentTurnComplete, turnOutcomes)
+    }
     var expansion by remember { mutableStateOf(WorkGroupExpansion()) }
     // ChatList.tsx's render-time bookkeeping: the same value back when nothing changed.
     val observed = expansion.observed(sessionId, foreground, rows, currentTurnComplete)
     SideEffect { if (observed !== expansion) expansion = observed }
     val latestItems by rememberUpdatedState(displayItems)
     LaunchedEffect(foreground) { if (!foreground) expansion = expansion.backgrounded(latestItems) }
-    val listItems = remember(displayItems, observed) { chatListItems(displayItems, observed::isExpanded) }
+    // Orca's work runs: back-to-back calls and thoughts as one line, folded until tapped (only with grouping on).
+    var openRuns by remember(sessionId) { mutableStateOf(emptySet<String>()) }
+    val grouped = remember(displayItems, observed) { chatListItems(displayItems, observed::isExpanded) }
+    val listItems = remember(grouped, openRuns, groupToolCalls, working) {
+        if (groupToolCalls) withWorkRuns(grouped, openRuns::contains, working) else grouped
+    }
+    val durations = remember(rows, groupToolCalls) { if (groupToolCalls) thoughtDurations(rows) else emptyMap() }
     val blocked = pager.blocked
     LaunchedEffect(nearOldest, hasMoreOlder, isLoadingOlder, blocked, rows) {
         if (nearOldest && hasMoreOlder && !isLoadingOlder && blocked == null) {
@@ -305,9 +319,19 @@ fun ChatList(
             modifier = Modifier.testTag(ChatListTags.LIST).fillMaxSize().graphicsLayer { translationY = reveal.lag() },
         ) {
             item(key = "footer", contentType = "footer") { ChatFooter(controlledByUser) }
-            items(listItems, key = { it.key }, contentType = { item -> if (item is ChatListItem.Row) item.row::class else WORK_HEADER }) { item ->
+            items(listItems, key = { it.key }, contentType = { item ->
                 when (item) {
-                    is ChatListItem.Row -> CompositionLocalProvider(LocalRevealHost provides reveal, LocalSendFlight provides flight) {
+                    is ChatListItem.Row -> item.row::class
+                    is ChatListItem.Run -> WORK_RUN
+                    is ChatListItem.WorkHeader -> WORK_HEADER
+                }
+            }) { item ->
+                when (item) {
+                    is ChatListItem.Row -> CompositionLocalProvider(
+                        LocalRevealHost provides reveal,
+                        LocalSendFlight provides flight,
+                        LocalThoughtDurations provides durations,
+                    ) {
                         val row = item.row
                         val textReveal = if (row is ChatRow.AgentText) rememberTextReveal(row.key, streaming = row.key == streamingKey) { true } else null
                         // Its words are on their way from the composer: it shows once they land.
@@ -321,6 +345,12 @@ fun ChatList(
                         expanded = observed.isExpanded(item.group),
                         onToggle = { expansion = expansion.toggled(item.group) },
                         placement = item.placement,
+                    )
+                    is ChatListItem.Run -> WorkRunLine(
+                        run = item.run,
+                        expanded = item.run.key in openRuns,
+                        onToggle = { openRuns = if (item.run.key in openRuns) openRuns - item.run.key else openRuns + item.run.key },
+                        modifier = Modifier.contentMaxWidth(LocalWindowLayout.current),
                     )
                 }
             }
@@ -364,6 +394,7 @@ fun ChatList(
 }
 
 private const val WORK_HEADER = "workHeader"
+private const val WORK_RUN = "workRun"
 
 /**
  * SessionView's `chatListTopContentInset` as the spacer beyond the oldest

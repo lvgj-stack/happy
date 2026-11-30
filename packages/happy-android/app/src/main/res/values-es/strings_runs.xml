@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="one">Leído %1$d archivo</item><item quantity="many">Leídos %1$d archivos</item><item quantity="other">Leídos %1$d archivos</item></plurals>
+    <plurals name="run_reading_files"><item quantity="one">Leyendo %1$d archivo</item><item quantity="many">Leyendo %1$d archivos</item><item quantity="other">Leyendo %1$d archivos</item></plurals>
+    <plurals name="run_searched"><item quantity="one">Buscado %1$d vez</item><item quantity="many">Buscado %1$d veces</item><item quantity="other">Buscado %1$d veces</item></plurals>
+    <plurals name="run_searching"><item quantity="one">Realizando %1$d búsqueda</item><item quantity="many">Realizando %1$d búsquedas</item><item quantity="other">Realizando %1$d búsquedas</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="one">Ejecutado %1$d comando</item><item quantity="many">Ejecutados %1$d comandos</item><item quantity="other">Ejecutados %1$d comandos</item></plurals>
+    <plurals name="run_running_commands"><item quantity="one">Ejecutando %1$d comando</item><item quantity="many">Ejecutando %1$d comandos</item><item quantity="other">Ejecutando %1$d comandos</item></plurals>
+    <plurals name="run_edited_files"><item quantity="one">Editado %1$d archivo</item><item quantity="many">Editados %1$d archivos</item><item quantity="other">Editados %1$d archivos</item></plurals>
+    <plurals name="run_editing_files"><item quantity="one">Editando %1$d archivo</item><item quantity="many">Editando %1$d archivos</item><item quantity="other">Editando %1$d archivos</item></plurals>
+    <plurals name="run_searched_web"><item quantity="one">Buscado en la web %1$d vez</item><item quantity="many">Buscado en la web %1$d veces</item><item quantity="other">Buscado en la web %1$d veces</item></plurals>
+    <plurals name="run_searching_web"><item quantity="one">Realizando %1$d búsqueda web</item><item quantity="many">Realizando %1$d búsquedas web</item><item quantity="other">Realizando %1$d búsquedas web</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="one">Ejecutado %1$d agente</item><item quantity="many">Ejecutados %1$d agentes</item><item quantity="other">Ejecutados %1$d agentes</item></plurals>
+    <plurals name="run_running_agents"><item quantity="one">Ejecutando %1$d agente</item><item quantity="many">Ejecutando %1$d agentes</item><item quantity="other">Ejecutando %1$d agentes</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="one">Usada %1$d herramienta MCP</item><item quantity="many">Usadas %1$d herramientas MCP</item><item quantity="other">Usadas %1$d herramientas MCP</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="one">Usando %1$d herramienta MCP</item><item quantity="many">Usando %1$d herramientas MCP</item><item quantity="other">Usando %1$d herramientas MCP</item></plurals>
+    <plurals name="run_used_tools"><item quantity="one">Usada %1$d herramienta</item><item quantity="many">Usadas %1$d herramientas</item><item quantity="other">Usadas %1$d herramientas</item></plurals>
+    <plurals name="run_using_tools"><item quantity="one">Usando %1$d herramienta</item><item quantity="many">Usando %1$d herramientas</item><item quantity="other">Usando %1$d herramientas</item></plurals>
+    <plurals name="run_failed"><item quantity="one">%1$d con error</item><item quantity="many">%1$d con errores</item><item quantity="other">%1$d con errores</item></plurals>
+    <string name="run_updated_plan">Plan actualizado</string>
+    <string name="run_updating_plan">Actualizando el plan</string>
+    <string name="run_clause_separator">", "</string>
+    <string name="run_thought_for">Pensado durante %1$s</string>
+    <string name="run_thought">Pensado</string>
+    <string name="run_interrupted_after">Interrumpido tras %1$s</string>
+    <string name="run_failed_after">Falló tras %1$s</string>
+</resources>

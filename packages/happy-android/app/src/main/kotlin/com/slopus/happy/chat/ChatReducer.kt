@@ -139,6 +139,9 @@ class ReducerState(private val now: () -> Long = System::currentTimeMillis) {
     private var nextId = 0L
 
     val todos: List<TodoItem>? get() = latestTodos?.first
+    /** Turns that were stopped or failed, by session-protocol turn id. */
+    var turnOutcomes: Map<String, TurnOutcome> = emptyMap()
+        private set
     val usage: ContextUsage? get() = latestUsage?.usage
 
     private fun allocateId(): String = "m${nextId++}"
@@ -211,9 +214,10 @@ class ReducerState(private val now: () -> Long = System::currentTimeMillis) {
                 }
                 continue
             }
-            if (event == AgentEvent.Ready) {
+            if (event == AgentEvent.Ready || event is AgentEvent.TurnEnded) {
                 messageIds[msg.id] = msg.id
                 hasReadyEvent = true
+                if (event is AgentEvent.TurnEnded && msg.turn != null) turnOutcomes = turnOutcomes + (msg.turn to event.outcome)
                 continue
             }
             if (event is AgentEvent.Message && event.message == "Turn started") {

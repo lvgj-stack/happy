@@ -31,8 +31,8 @@ enum class MessageDelivery { Sending, Received, Accepted, Failed }
 /**
  * One visible chat row: the reducer's message and what its renderer needs,
  * derived off the main thread (markdown parsed, slash-command wrappers
- * collapsed). Rows the chat never shows (thinking, the SDK's command caveat,
- * the user's own echoed slash command) are not rows at all.
+ * collapsed). Rows the chat never shows (the SDK's command caveat, the
+ * user's own echoed slash command) are not rows at all.
  */
 @Immutable
 sealed interface ChatRow {
@@ -56,6 +56,13 @@ sealed interface ChatRow {
     ) : ChatRow
 
     data class AgentText(override val message: ChatMessage.AgentText, val blocks: List<MarkdownBlock>) : ChatRow
+
+    /**
+     * A thought (Orca's reasoning row): one quiet line that opens to its
+     * words. Drawn only with Group tool calls on; off, it stays hidden as
+     * happy-app hides it.
+     */
+    data class Thinking(override val message: ChatMessage.AgentText, val blocks: List<MarkdownBlock>) : ChatRow
 
     data class Tool(override val message: ChatMessage.ToolCallMessage) : ChatRow
 
@@ -81,6 +88,8 @@ data class ChatSnapshot(
     val isLoadingOlder: Boolean = false,
     val todos: List<TodoItem>? = null,
     val usage: ContextUsage? = null,
+    /** Turns that were stopped or failed, by turn id: their folded work says so. */
+    val turnOutcomes: Map<String, TurnOutcome> = emptyMap(),
 )
 
 /**
@@ -178,6 +187,7 @@ class ChatReduction(private val now: () -> Long = System::currentTimeMillis) {
             isLoadingOlder = page.isLoadingOlder,
             todos = reducer.todos,
             usage = reducer.usage,
+            turnOutcomes = reducer.turnOutcomes,
         )
         return snapshot
     }
@@ -217,7 +227,11 @@ class ChatReduction(private val now: () -> Long = System::currentTimeMillis) {
 
         fun buildRow(message: ChatMessage, isClaudeFlavor: Boolean): ChatRow? = when (message) {
             is ChatMessage.UserText -> userRow(message, isClaudeFlavor)
-            is ChatMessage.AgentText -> if (message.isThinking) null else ChatRow.AgentText(message, parseMarkdown(message.text))
+            is ChatMessage.AgentText -> if (message.isThinking) {
+                thoughtText(message).takeIf { it.isNotEmpty() }?.let { ChatRow.Thinking(message, parseMarkdown(it)) }
+            } else {
+                ChatRow.AgentText(message, parseMarkdown(message.text))
+            }
             is ChatMessage.ToolCallMessage -> ChatRow.Tool(message)
             is ChatMessage.Event -> ChatRow.Event(message)
             // A retired or unknown record: happy-app's normalizer drops it, so nothing is drawn.

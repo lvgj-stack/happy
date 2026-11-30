@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="one">Odczytane pliki: %1$d</item><item quantity="few">Odczytane pliki: %1$d</item><item quantity="many">Odczytane pliki: %1$d</item><item quantity="other">Odczytane pliki: %1$d</item></plurals>
+    <plurals name="run_reading_files"><item quantity="one">Odczytywanie plików: %1$d</item><item quantity="few">Odczytywanie plików: %1$d</item><item quantity="many">Odczytywanie plików: %1$d</item><item quantity="other">Odczytywanie plików: %1$d</item></plurals>
+    <plurals name="run_searched"><item quantity="one">Wyszukiwania: %1$d</item><item quantity="few">Wyszukiwania: %1$d</item><item quantity="many">Wyszukiwania: %1$d</item><item quantity="other">Wyszukiwania: %1$d</item></plurals>
+    <plurals name="run_searching"><item quantity="one">Wyszukiwanie: %1$d</item><item quantity="few">Wyszukiwanie: %1$d</item><item quantity="many">Wyszukiwanie: %1$d</item><item quantity="other">Wyszukiwanie: %1$d</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="one">Uruchomione polecenia: %1$d</item><item quantity="few">Uruchomione polecenia: %1$d</item><item quantity="many">Uruchomione polecenia: %1$d</item><item quantity="other">Uruchomione polecenia: %1$d</item></plurals>
+    <plurals name="run_running_commands"><item quantity="one">Uruchamianie poleceń: %1$d</item><item quantity="few">Uruchamianie poleceń: %1$d</item><item quantity="many">Uruchamianie poleceń: %1$d</item><item quantity="other">Uruchamianie poleceń: %1$d</item></plurals>
+    <plurals name="run_edited_files"><item quantity="one">Edytowane pliki: %1$d</item><item quantity="few">Edytowane pliki: %1$d</item><item quantity="many">Edytowane pliki: %1$d</item><item quantity="other">Edytowane pliki: %1$d</item></plurals>
+    <plurals name="run_editing_files"><item quantity="one">Edytowanie plików: %1$d</item><item quantity="few">Edytowanie plików: %1$d</item><item quantity="many">Edytowanie plików: %1$d</item><item quantity="other">Edytowanie plików: %1$d</item></plurals>
+    <plurals name="run_searched_web"><item quantity="one">Wyszukiwania w sieci: %1$d</item><item quantity="few">Wyszukiwania w sieci: %1$d</item><item quantity="many">Wyszukiwania w sieci: %1$d</item><item quantity="other">Wyszukiwania w sieci: %1$d</item></plurals>
+    <plurals name="run_searching_web"><item quantity="one">Wyszukiwanie w sieci: %1$d</item><item quantity="few">Wyszukiwanie w sieci: %1$d</item><item quantity="many">Wyszukiwanie w sieci: %1$d</item><item quantity="other">Wyszukiwanie w sieci: %1$d</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="one">Uruchomieni agenci: %1$d</item><item quantity="few">Uruchomieni agenci: %1$d</item><item quantity="many">Uruchomieni agenci: %1$d</item><item quantity="other">Uruchomieni agenci: %1$d</item></plurals>
+    <plurals name="run_running_agents"><item quantity="one">Działający agenci: %1$d</item><item quantity="few">Działający agenci: %1$d</item><item quantity="many">Działający agenci: %1$d</item><item quantity="other">Działający agenci: %1$d</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="one">Wywołania narzędzi MCP: %1$d</item><item quantity="few">Wywołania narzędzi MCP: %1$d</item><item quantity="many">Wywołania narzędzi MCP: %1$d</item><item quantity="other">Wywołania narzędzi MCP: %1$d</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="one">Wywoływanie narzędzi MCP: %1$d</item><item quantity="few">Wywoływanie narzędzi MCP: %1$d</item><item quantity="many">Wywoływanie narzędzi MCP: %1$d</item><item quantity="other">Wywoływanie narzędzi MCP: %1$d</item></plurals>
+    <plurals name="run_used_tools"><item quantity="one">Użyte narzędzia: %1$d</item><item quantity="few">Użyte narzędzia: %1$d</item><item quantity="many">Użyte narzędzia: %1$d</item><item quantity="other">Użyte narzędzia: %1$d</item></plurals>
+    <plurals name="run_using_tools"><item quantity="one">Używanie narzędzi: %1$d</item><item quantity="few">Używanie narzędzi: %1$d</item><item quantity="many">Używanie narzędzi: %1$d</item><item quantity="other">Używanie narzędzi: %1$d</item></plurals>
+    <plurals name="run_failed"><item quantity="one">Błędy: %1$d</item><item quantity="few">Błędy: %1$d</item><item quantity="many">Błędy: %1$d</item><item quantity="other">Błędy: %1$d</item></plurals>
+    <string name="run_updated_plan">Zaktualizowano plan</string>
+    <string name="run_updating_plan">Aktualizowanie planu</string>
+    <string name="run_clause_separator">", "</string>
+    <string name="run_thought_for">Myślenie: %1$s</string>
+    <string name="run_thought">Przemyślano</string>
+    <string name="run_interrupted_after">Przerwano po %1$s</string>
+    <string name="run_failed_after">Niepowodzenie po %1$s</string>
+</resources>

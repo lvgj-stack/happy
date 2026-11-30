@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.slopus.happy.R
 import com.slopus.happy.chat.AgentWorkGroup
+import com.slopus.happy.chat.TurnOutcome
 import com.slopus.happy.chat.WorkHeaderPlacement
 import com.slopus.happy.chat.formatWorkDuration
 import com.slopus.happy.ui.components.Icon
@@ -60,8 +61,9 @@ object AgentWorkGroupHeaderSpec {
  * never grows; the group's rows are list items inserted beside it. Spec:
  * centred in the chat's max width, 8 above and below; the row 16 in, at
  * least 28 high, 4 above and below, radius 4, 0.6 while pressed; "Worked
- * {duration}" (or "Hide" for the [WorkHeaderPlacement.Trailing] copy under
- * an open group) 13/20 secondary, one line, then 6 on a 13 chevron in
+ * {duration}" ("Interrupted after …" or "Failed after …" for a turn that
+ * was stopped or failed; "Hide" for the [WorkHeaderPlacement.Trailing] copy
+ * under an open group) 13/20 secondary, one line, then 6 on a 13 chevron in
  * textSecondary: forward while folded, up while open and on "Hide". Both
  * copies are exactly as tall, so collapsing from the trailing one puts the
  * reader back where they tapped.
@@ -77,7 +79,13 @@ fun AgentWorkGroupHeader(
     val colors = HappyTheme.colors
     val trailing = placement == WorkHeaderPlacement.Trailing
     val duration = (group.completedAt ?: group.startedAt) - group.startedAt
-    val label = if (trailing) stringResource(R.string.tool_group_hide) else stringResource(R.string.tool_group_worked_for, formatWorkDuration(duration))
+    val label = when {
+        trailing -> stringResource(R.string.tool_group_hide)
+        // Orca's turn bar: a stopped or failed turn says so.
+        group.outcome == TurnOutcome.Cancelled -> stringResource(R.string.run_interrupted_after, formatWorkDuration(duration))
+        group.outcome == TurnOutcome.Failed -> stringResource(R.string.run_failed_after, formatWorkDuration(duration))
+        else -> stringResource(R.string.tool_group_worked_for, formatWorkDuration(duration))
+    }
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     Row(

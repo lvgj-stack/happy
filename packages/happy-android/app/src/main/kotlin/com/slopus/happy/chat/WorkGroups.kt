@@ -24,6 +24,8 @@ data class AgentWorkGroup(
     val hasPendingPermission: Boolean,
     val startedAt: Long,
     val completedAt: Long?,
+    /** The turn was stopped or failed (its `turn-end`); null when it finished. */
+    val outcome: TurnOutcome? = null,
 )
 
 /** useGroupedMessages `DisplayItem`: a row as it is, or a turn's folded work. */
@@ -57,6 +59,11 @@ sealed interface ChatListItem {
 
     data class WorkHeader(val group: AgentWorkGroup, val placement: WorkHeaderPlacement) : ChatListItem {
         override val key: String get() = if (placement == WorkHeaderPlacement.Leading) group.id else "${group.id}:collapse"
+    }
+
+    /** A run of calls and thoughts as one line ([withWorkRuns]); its rows follow it when opened. */
+    data class Run(val run: WorkRun) : ChatListItem {
+        override val key: String get() = run.key
     }
 }
 
@@ -96,10 +103,14 @@ fun assignTurns(messages: List<ChatMessage>): IntArray {
     return turnOf
 }
 
-/** isInvisibleMessage: hidden tools and blank or thinking text render as nothing. */
-private fun ChatRow.isInvisible(): Boolean = when (val message = message) {
-    is ChatMessage.ToolCallMessage -> KnownTools[message.tool.name]?.hidden == true
-    is ChatMessage.AgentText -> message.isThinking || message.text.isBlank()
+/**
+ * isInvisibleMessage: hidden tools and blank text render as nothing. A
+ * thought shows only with [thoughts] (Group tool calls on), as one line.
+ */
+private fun ChatRow.isInvisible(thoughts: Boolean): Boolean = when (this) {
+    is ChatRow.Thinking -> !thoughts
+    is ChatRow.Tool -> KnownTools[message.tool.name]?.hidden == true
+    is ChatRow.AgentText -> message.text.isBlank()
     else -> false
 }
 
@@ -114,8 +125,13 @@ private fun ChatRow.isUserAttachment(): Boolean = (message as? ChatMessage.ToolC
  * [collapseCurrentTurn]: while it streams everything renders flat. With
  * [enabled] false (the `groupToolCalls` setting off) rows pass through.
  */
-fun groupChatRowsForDisplay(rows: List<ChatRow>, enabled: Boolean, collapseCurrentTurn: Boolean): List<ChatDisplayItem> {
-    if (!enabled) return rows.filterNot { it.isInvisible() }.map(ChatDisplayItem::Row)
+fun groupChatRowsForDisplay(
+    rows: List<ChatRow>,
+    enabled: Boolean,
+    collapseCurrentTurn: Boolean,
+    turnOutcomes: Map<String, TurnOutcome> = emptyMap(),
+): List<ChatDisplayItem> {
+    if (!enabled) return rows.filterNot { it.isInvisible(thoughts = false) }.map(ChatDisplayItem::Row)
     val turnOf = assignTurns(rows.map { it.message })
     val hidden = HashSet<Int>()
     val groupAt = HashMap<Int, AgentWorkGroup>()
@@ -128,13 +144,13 @@ fun groupChatRowsForDisplay(rows: List<ChatRow>, enabled: Boolean, collapseCurre
             val message = row.message
             when {
                 message is ChatMessage.UserText -> false
-                row.isInvisible() || row.isUserAttachment() -> false
+                row.isInvisible(thoughts = true) || row.isUserAttachment() -> false
                 message is ChatMessage.ToolCallMessage && isInteractiveQuestionToolName(message.tool.name) -> false
                 else -> true
             }
         }
-        // Newest first, so the first agent text is the final answer; the work is what came before it.
-        val finalIndex = visibleAgent.firstOrNull { rows[it].message is ChatMessage.AgentText } ?: continue
+        // Newest first, so the first agent text is the final answer; the work is what came before it. A thought never answers.
+        val finalIndex = visibleAgent.firstOrNull { rows[it] is ChatRow.AgentText } ?: continue
         val work = visibleAgent.filter { it > finalIndex }
         if (work.isEmpty()) continue
         val members = work.map { rows[it] }
@@ -147,13 +163,14 @@ fun groupChatRowsForDisplay(rows: List<ChatRow>, enabled: Boolean, collapseCurre
             hasPendingPermission = members.any { (it.message as? ChatMessage.ToolCallMessage)?.tool?.permission?.status == PermissionStatus.Pending },
             startedAt = members.minOf { it.message.createdAt },
             completedAt = rows[finalIndex].message.createdAt,
+            outcome = if (turnOutcomes.isEmpty()) null else indexes.firstNotNullOfOrNull { rows[it].message.turnId?.let(turnOutcomes::get) },
         )
         hidden += work
         groupAt[work.max()] = group
     }
     val result = ArrayList<ChatDisplayItem>(rows.size)
     rows.forEachIndexed { index, row ->
-        if (row.isInvisible()) return@forEachIndexed
+        if (row.isInvisible(thoughts = true)) return@forEachIndexed
         if (index in hidden) {
             groupAt[index]?.let { result += ChatDisplayItem.WorkGroup(it) }
             return@forEachIndexed

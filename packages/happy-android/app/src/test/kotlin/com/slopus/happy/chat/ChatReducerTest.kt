@@ -423,6 +423,13 @@ class ChatReducerTest {
         assertTrue(result.hasReadyEvent)
     }
 
+    @Test fun `a stopped turn is ready and remembered by its turn id`() {
+        val result = state.reduce(listOf(eventMsg("end-1", AgentEvent.TurnEnded(TurnOutcome.Cancelled), 1000).copy(turn = "turn-a")))
+        assertEquals(0, result.messages.size)
+        assertTrue(result.hasReadyEvent)
+        assertEquals(mapOf("turn-a" to TurnOutcome.Cancelled), state.turnOutcomes)
+    }
+
     @Test fun `hides turn-start lifecycle messages`() {
         assertEquals(0, state.reduce(eventMsg("turn-start-1", AgentEvent.Message("Turn started"), 1000)).messages.size)
     }

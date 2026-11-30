@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="run_read_files"><item quantity="one">Прочитано файлов: %1$d</item><item quantity="few">Прочитано файлов: %1$d</item><item quantity="many">Прочитано файлов: %1$d</item><item quantity="other">Прочитано файлов: %1$d</item></plurals>
+    <plurals name="run_reading_files"><item quantity="one">Чтение файлов: %1$d</item><item quantity="few">Чтение файлов: %1$d</item><item quantity="many">Чтение файлов: %1$d</item><item quantity="other">Чтение файлов: %1$d</item></plurals>
+    <plurals name="run_searched"><item quantity="one">Выполнено поисков: %1$d</item><item quantity="few">Выполнено поисков: %1$d</item><item quantity="many">Выполнено поисков: %1$d</item><item quantity="other">Выполнено поисков: %1$d</item></plurals>
+    <plurals name="run_searching"><item quantity="one">Идёт поиск: %1$d</item><item quantity="few">Идёт поиск: %1$d</item><item quantity="many">Идёт поиск: %1$d</item><item quantity="other">Идёт поиск: %1$d</item></plurals>
+    <plurals name="run_ran_commands"><item quantity="one">Выполнено команд: %1$d</item><item quantity="few">Выполнено команд: %1$d</item><item quantity="many">Выполнено команд: %1$d</item><item quantity="other">Выполнено команд: %1$d</item></plurals>
+    <plurals name="run_running_commands"><item quantity="one">Выполняется команд: %1$d</item><item quantity="few">Выполняется команд: %1$d</item><item quantity="many">Выполняется команд: %1$d</item><item quantity="other">Выполняется команд: %1$d</item></plurals>
+    <plurals name="run_edited_files"><item quantity="one">Изменено файлов: %1$d</item><item quantity="few">Изменено файлов: %1$d</item><item quantity="many">Изменено файлов: %1$d</item><item quantity="other">Изменено файлов: %1$d</item></plurals>
+    <plurals name="run_editing_files"><item quantity="one">Изменение файлов: %1$d</item><item quantity="few">Изменение файлов: %1$d</item><item quantity="many">Изменение файлов: %1$d</item><item quantity="other">Изменение файлов: %1$d</item></plurals>
+    <plurals name="run_searched_web"><item quantity="one">Поисков в интернете: %1$d</item><item quantity="few">Поисков в интернете: %1$d</item><item quantity="many">Поисков в интернете: %1$d</item><item quantity="other">Поисков в интернете: %1$d</item></plurals>
+    <plurals name="run_searching_web"><item quantity="one">Поиск в интернете: %1$d</item><item quantity="few">Поиск в интернете: %1$d</item><item quantity="many">Поиск в интернете: %1$d</item><item quantity="other">Поиск в интернете: %1$d</item></plurals>
+    <plurals name="run_ran_agents"><item quantity="one">Запущено агентов: %1$d</item><item quantity="few">Запущено агентов: %1$d</item><item quantity="many">Запущено агентов: %1$d</item><item quantity="other">Запущено агентов: %1$d</item></plurals>
+    <plurals name="run_running_agents"><item quantity="one">Работает агентов: %1$d</item><item quantity="few">Работает агентов: %1$d</item><item quantity="many">Работает агентов: %1$d</item><item quantity="other">Работает агентов: %1$d</item></plurals>
+    <plurals name="run_called_mcp"><item quantity="one">Вызовов MCP-инструментов: %1$d</item><item quantity="few">Вызовов MCP-инструментов: %1$d</item><item quantity="many">Вызовов MCP-инструментов: %1$d</item><item quantity="other">Вызовов MCP-инструментов: %1$d</item></plurals>
+    <plurals name="run_calling_mcp"><item quantity="one">Вызов MCP-инструментов: %1$d</item><item quantity="few">Вызов MCP-инструментов: %1$d</item><item quantity="many">Вызов MCP-инструментов: %1$d</item><item quantity="other">Вызов MCP-инструментов: %1$d</item></plurals>
+    <plurals name="run_used_tools"><item quantity="one">Использовано инструментов: %1$d</item><item quantity="few">Использовано инструментов: %1$d</item><item quantity="many">Использовано инструментов: %1$d</item><item quantity="other">Использовано инструментов: %1$d</item></plurals>
+    <plurals name="run_using_tools"><item quantity="one">Используется инструментов: %1$d</item><item quantity="few">Используется инструментов: %1$d</item><item quantity="many">Используется инструментов: %1$d</item><item quantity="other">Используется инструментов: %1$d</item></plurals>
+    <plurals name="run_failed"><item quantity="one">Ошибок: %1$d</item><item quantity="few">Ошибок: %1$d</item><item quantity="many">Ошибок: %1$d</item><item quantity="other">Ошибок: %1$d</item></plurals>
+    <string name="run_updated_plan">План обновлён</string>
+    <string name="run_updating_plan">Обновление плана</string>
+    <string name="run_clause_separator">", "</string>
+    <string name="run_thought_for">Обдумывание: %1$s</string>
+    <string name="run_thought">Обдумано</string>
+    <string name="run_interrupted_after">Прервано через %1$s</string>
+    <string name="run_failed_after">Сбой через %1$s</string>
+</resources>

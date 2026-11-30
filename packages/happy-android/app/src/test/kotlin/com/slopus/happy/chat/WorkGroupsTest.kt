@@ -74,6 +74,25 @@ class WorkGroupsTest {
         assertEquals(listOf("a1", "ask", "pic", "work-a1", "u1"), keys(groupChatRowsForDisplay(rows, true, true)))
     }
 
+    private fun thought(id: String, at: Long, turn: String? = null) =
+        ChatReduction.buildRow(ChatMessage.AgentText(id, at, "*hmm*", isThinking = true, turn = turn), true)!!
+
+    @Test fun aThoughtIsWorkNeverTheAnswerAndHiddenWithGroupingOff() {
+        // Newest first: a thought after the answer must not take its place; the earlier thought folds with the work.
+        val rows = listOf(thought("th2", 60), text("a1", 50), tool("t1", 40), thought("th1", 30), user("u1", 0))
+        val items = groupChatRowsForDisplay(rows, enabled = true, collapseCurrentTurn = true)
+        assertEquals(listOf("th2", "a1", "work-a1", "u1"), keys(items))
+        assertEquals(listOf("th1", "t1"), (items[2] as ChatDisplayItem.WorkGroup).group.rows.map { it.key })
+        assertEquals(listOf("a1", "t1", "u1"), keys(groupChatRowsForDisplay(rows, enabled = false, collapseCurrentTurn = true)))
+    }
+
+    @Test fun aStoppedTurnsGroupSaysHowItEnded() {
+        val rows = listOf(text("a2", 40, turn = "B"), tool("t2", 30, turn = "B"), text("a1", 20, turn = "A"), tool("t1", 10, turn = "A"))
+        val items = groupChatRowsForDisplay(rows, true, true, turnOutcomes = mapOf("B" to TurnOutcome.Cancelled))
+        assertEquals(TurnOutcome.Cancelled, (items[1] as ChatDisplayItem.WorkGroup).group.outcome)
+        assertEquals(null, (items[3] as ChatDisplayItem.WorkGroup).group.outcome)
+    }
+
     @Test fun turnIdsSplitAnswersWhosePromptNeverArrived() {
         val rows = listOf(text("a2", 40, turn = "B"), tool("t2", 30, turn = "B"), text("a1", 20, turn = "A"), tool("t1", 10, turn = "A"))
         assertEquals(listOf(0, 0, 1, 1), assignTurns(rows.map { it.message }).toList())

@@ -94,6 +94,14 @@ class ChatNormalizerTest {
         assertEquals("turn-5", end.turn)
     }
 
+    @Test fun `a stopped or failed turn-end keeps how it ended`() {
+        val stopped = envelope("""{"id":"env-7","time":1,"role":"agent","turn":"turn-5","ev":{"t":"turn-end","status":"cancelled"}}""")!!
+        assertEquals(Body.Event(AgentEvent.TurnEnded(TurnOutcome.Cancelled)), stopped.body)
+        assertEquals("turn-5", stopped.turn)
+        val failed = envelope("""{"id":"env-8","time":1,"role":"agent","turn":"turn-6","ev":{"t":"turn-end","status":"failed"}}""")!!
+        assertEquals(Body.Event(AgentEvent.TurnEnded(TurnOutcome.Failed)), failed.body)
+    }
+
     @Test fun `file events become a completed file tool`() {
         val file = envelope("""{"id":"env-file-1","time":1,"role":"agent","turn":"t","ev":{"t":"file","ref":"upload-file-1","name":"report.pdf","size":1234}}""")!!
         val call = file.content[0] as AgentContent.ToolUse

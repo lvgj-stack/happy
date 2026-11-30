@@ -70,13 +70,14 @@ class ChatFeedTest {
     }
 
     @Test
-    fun rowsAreNewestFirstAndHideThinking() {
+    fun rowsAreNewestFirstAndAThoughtIsItsOwnRow() {
         val reduction = ChatReduction { 0 }
         val snapshot = reduction.apply(
             ChatPage(listOf(user("u1", "hello", 1), agent("a1", "pondering", 2, thinking = true), agent("a2", "**hi** there", 3))),
             ChatSessionInfo.from(session()),
         )
-        assertEquals(listOf(ChatRow.AgentText::class, ChatRow.User::class), snapshot.rows.map { it::class })
+        // A thought is a row of its own (the list shows it as one line, or hides it with grouping off), never an answer.
+        assertEquals(listOf(ChatRow.AgentText::class, ChatRow.Thinking::class, ChatRow.User::class), snapshot.rows.map { it::class })
         val agentRow = snapshot.rows[0] as ChatRow.AgentText
         assertEquals("**hi** there", agentRow.message.text)
         assertTrue(agentRow.blocks.isNotEmpty())

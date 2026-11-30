@@ -2114,6 +2114,36 @@ secretbox has checked the MAC, and a sent picture is kept at upload, so the
 sender never downloads it. A legacy download is one request with progress
 from the body; it can't pause.
 
+### Work runs and thoughts in a Happy account's chat
+
+With Group tool calls on, the relay chat (`ui/chat/ChatList`) reads a
+turn's steps as Orca's native chat does (stablyai/orca,
+`src/shared/native-chat`; `chat/WorkRuns.kt` names the Orca function each
+piece follows). After the turn fold (`WorkGroups`), `withWorkRuns` turns
+each stretch of back-to-back calls and thoughts, at least two of them with
+a call among them, into one `ChatListItem.Run` keyed by its oldest row. A
+run never crosses a work group's header. Prose, the person, an event, a
+sent picture, a question or plan to answer, a permission still waiting and
+a sub-agent (its card lists its own steps) end a run and keep their rows.
+`WorkRunLine` draws it as one quiet line: the calls' glyph (a wrench when
+mixed), their sentence (`runSentence`: categories counted in first-use
+order, "Read 3 files, ran 2 commands"; a settled run of one shell call is
+the command itself), " · 2 failed" in textDestructive once settled. It is
+folded by default, also while live (a call running, or the agent working
+with nothing after it); live, the sentence is in the present tense, the
+newest call follows it, and a sheen sweeps it. A tap opens its rows under
+it (`openRuns`, per session). A thought (`ChatRow.Thinking`, hidden as
+before with grouping off) is `ThoughtLine`, "Thought for 12s" from the end
+of the step before it (`thoughtDurations`), opening to its words at 0.7.
+A thought is work, never a turn's answer. A turn whose `turn-end` was
+`cancelled` or `failed` (`AgentEvent.TurnEnded`, kept by turn id in
+`ReducerState.turnOutcomes` and `ChatSnapshot`) folds under "Interrupted
+after …" or "Failed after …" instead of "Worked …". A finished call's row
+shows how long it took, a second or more (`toolTook`), where the running
+clock was. Orca's eight-line fold of a long message is not taken: on a
+phone it hides an ordinary paste (see `UserFold`). Words are in
+`strings_runs.xml`.
+
 ### Chat components
 
 Chat onboarding is deferred. Future widgets belong in Settings, top-level
